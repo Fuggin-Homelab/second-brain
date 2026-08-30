@@ -28,18 +28,13 @@ _Hard rules. Edit by hand — the plugin never overwrites this section._
 - **Prefer a verification that discriminates over one that merely agrees.** Choose the case where the old code would have returned a different answer.
 - **Fixtures are evidence, not editable data.** When a test and a captured response disagree, the fixture is right and the expectation is wrong.
 
-**Implementation**
-
-- **Diagnose before implementing.** A report names a symptom; find and fix the shared function every caller routes through.
-- **TDD:** reproduce, failing test, minimal fix, verify.
-- **Write the plan to a file** for anything non-trivial, then execute against it. Plans survive compaction; context does not.
-- **Anything that rewrites a file must write LF.** In Python that means `open(path, 'w', newline='')`, never the default. Git normalises on commit, so CRLF damage passes CI and breaks only the local suites — which is what makes it easy to miss.
-
 **Boundaries**
 
-- **Never push to `main`.** In [[Projects/unraid-manager/unraid-manager|Unraid Manager]], `dev` only until I say otherwise.
+- **Never push to `main`.** Every repo: all work and testing happens on `dev` branches. `main` receives a merge only when publishing a release.
+- **Line endings follow the target, not the habit.** Where the target is Unraid or any Unix host, LF is mandatory — in Python, `open(path, 'w', newline='')`, never the default. Git normalises on commit, so CRLF damage passes CI and breaks only the local suites, which is what makes it easy to miss. On non-Unix targets, match the repo's existing convention. Either way, never let a tool silently rewrite a file's line endings.
 - **No API key** is ever committed, logged, returned in a response, or put in a URL.
-- **Never commit review reports.** A retained one is re-read as context by the next pass and its contents re-reported.
+
+_Not repeated here: diagnose-before-implementing, TDD, plan-to-a-file, fixtures-are-evidence, never-commit-review-reports. Those live in `~/.claude/CLAUDE.md`, which loads every session on its own._
 
 ## Top Beliefs
 
